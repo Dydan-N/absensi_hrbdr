@@ -1,0 +1,37 @@
+{% extends "simple_base.html" %}
+
+{% block content %}
+<h1>Daftar Kegiatan Pramuka</h1>
+
+<div class="actions">
+    <a href="{{ url_for('tambah_kegiatan') }}" class="btn btn-success">Tambah Kegiatan</a>
+</div>
+
+{% if kegiatan %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Kegiatan</th>
+                <th>Tanggal</th>
+                <th>Jenis Kegiatan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for k in kegiatan %}
+            <tr>
+                <td>{{ k[1] }}</td>
+                <td>{{ k[2] }}</td>
+                <td>{{ k[3] }}</td>
+                <td>
+                    <a href="{{ url_for('absensi', kegiatan_id=k[0]) }}" class="btn btn-primary">Absensi</a>
+                    <a href="{{ url_for('laporan', kegiatan_id=k[0]) }}" class="btn btn-info">Laporan</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Belum ada kegiatan yang terdaftar.</p>
+{% endif %}
+{% endblock %}

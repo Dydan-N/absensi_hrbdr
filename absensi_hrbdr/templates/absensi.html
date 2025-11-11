@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Absensi Kegiatan: {{ kegiatan[1] }}</h1>
+        <p><strong>Tanggal:</strong> {{ kegiatan[2] }} | <strong>Jenis:</strong> {{ kegiatan[3] }}</p>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>Daftar Kehadiran</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Kelas</th>
+                                    <th>Status Kehadiran</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in anggota %}
+                                <tr>
+                                    <td>{{ a[1] }}</td>
+                                    <td>{{ a[2] }}</td>
+                                    <td>
+                                        <select class="form-select" name="status_{{ a[0] }}">
+                                            <option value="">Pilih Status</option>
+                                            {% for status in status_options %}
+                                                <option value="{{ status }}" {% if absensi_existing[a[0]] == status %}selected{% endif %}>
+                                                    {{ status }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan Absensi</button>
+                    <a href="{{ url_for('kegiatan') }}" class="btn btn-secondary">Batal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

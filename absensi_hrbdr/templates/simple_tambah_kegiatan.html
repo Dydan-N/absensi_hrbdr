@@ -1,0 +1,32 @@
+{% extends "simple_base.html" %}
+
+{% block content %}
+<h1>Tambah Kegiatan Baru</h1>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="nama_kegiatan">Nama Kegiatan:</label>
+        <input type="text" id="nama_kegiatan" name="nama_kegiatan" required>
+    </div>
+    <div class="form-group">
+        <label for="tanggal">Tanggal:</label>
+        <input type="date" id="tanggal" name="tanggal" required>
+    </div>
+    <div class="form-group">
+        <label for="jenis_kegiatan">Jenis Kegiatan:</label>
+        <select id="jenis_kegiatan" name="jenis_kegiatan" required>
+            <option value="">Pilih Jenis Kegiatan</option>
+            <option value="Latihan Rutin">Latihan Rutin</option>
+            <option value="Upacara / Pelantikan">Upacara / Pelantikan</option>
+            <option value="Lomba / Latsar">Lomba / Latsar</option>
+            <option value="Camping / Perkemahan">Camping / Perkemahan</option>
+            <option value="Rapat / Persiapan Acara">Rapat / Persiapan Acara</option>
+            <option value="Kegiatan Sosial">Kegiatan Sosial</option>
+        </select>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-success">Simpan</button>
+        <a href="{{ url_for('kegiatan') }}" class="btn btn-danger">Batal</a>
+    </div>
+</form>
+{% endblock %}

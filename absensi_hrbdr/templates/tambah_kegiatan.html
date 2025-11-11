@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h3>Tambah Kegiatan Baru</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="nama_kegiatan" class="form-label">Nama Kegiatan</label>
+                        <input type="text" class="form-control" id="nama_kegiatan" name="nama_kegiatan" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tanggal" class="form-label">Tanggal</label>
+                        <input type="date" class="form-control" id="tanggal" name="tanggal" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="jenis_kegiatan" class="form-label">Jenis Kegiatan</label>
+                        <select class="form-select" id="jenis_kegiatan" name="jenis_kegiatan" required>
+                            <option value="">Pilih Jenis Kegiatan</option>
+                            <option value="Latihan Rutin">Latihan Rutin</option>
+                            <option value="Upacara / Pelantikan">Upacara / Pelantikan</option>
+                            <option value="Lomba / Latsar">Lomba / Latsar</option>
+                            <option value="Camping / Perkemahan">Camping / Perkemahan</option>
+                            <option value="Rapat / Persiapan Acara">Rapat / Persiapan Acara</option>
+                            <option value="Kegiatan Sosial">Kegiatan Sosial</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <a href="{{ url_for('kegiatan') }}" class="btn btn-secondary">Batal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

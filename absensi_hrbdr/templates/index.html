@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Selamat Datang di Sistem Absensi Pramuka</h1>
+        <p class="lead">Sistem ini digunakan untuk mencatat kehadiran anggota Pramuka dalam berbagai kegiatan.</p>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>Kegiatan Terbaru</h3>
+            </div>
+            <div class="card-body">
+                {% if kegiatan %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Nama Kegiatan</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis Kegiatan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for k in kegiatan %}
+                                <tr>
+                                    <td>{{ k[1] }}</td>
+                                    <td>{{ k[2] }}</td>
+                                    <td>{{ k[3] }}</td>
+                                    <td>
+                                        <a href="{{ url_for('absensi', kegiatan_id=k[0]) }}" class="btn btn-primary btn-sm">Absensi</a>
+                                        <a href="{{ url_for('laporan', kegiatan_id=k[0]) }}" class="btn btn-info btn-sm">Laporan</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p>Belum ada kegiatan yang terdaftar.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

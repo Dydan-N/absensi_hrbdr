@@ -1,0 +1,40 @@
+{% extends "simple_base.html" %}
+
+{% block content %}
+<h1>Absensi Kegiatan: {{ kegiatan[1] }}</h1>
+<p><strong>Tanggal:</strong> {{ kegiatan[2] }} | <strong>Jenis:</strong> {{ kegiatan[3] }}</p>
+
+<form method="POST">
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Status Kehadiran</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in anggota %}
+            <tr>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>
+                    <select name="status_{{ a[0] }}">
+                        <option value="">Pilih Status</option>
+                        {% for status in status_options %}
+                            <option value="{{ status }}" {% if absensi_existing[a[0]] == status %}selected{% endif %}>
+                                {{ status }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="actions">
+        <button type="submit" class="btn btn-success">Simpan Absensi</button>
+        <a href="{{ url_for('kegiatan') }}" class="btn btn-danger">Batal</a>
+    </div>
+</form>
+{% endblock %}

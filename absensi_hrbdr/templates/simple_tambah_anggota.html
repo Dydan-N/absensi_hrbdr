@@ -1,0 +1,24 @@
+{% extends "simple_base.html" %}
+
+{% block content %}
+<h1>Tambah Anggota Baru</h1>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="nama">Nama Lengkap:</label>
+        <input type="text" id="nama" name="nama" required>
+    </div>
+    <div class="form-group">
+        <label for="kelas">Kelas:</label>
+        <input type="text" id="kelas" name="kelas">
+    </div>
+    <div class="form-group">
+        <label for="pangkalan">Pangkalan:</label>
+        <input type="text" id="pangkalan" name="pangkalan">
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-success">Simpan</button>
+        <a href="{{ url_for('anggota') }}" class="btn btn-danger">Batal</a>
+    </div>
+</form>
+{% endblock %}

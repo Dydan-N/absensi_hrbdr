@@ -1,0 +1,36 @@
+{% extends "simple_base.html" %}
+
+{% block content %}
+<h1>Laporan Kegiatan: {{ kegiatan[1] }}</h1>
+<p><strong>Tanggal:</strong> {{ kegiatan[2] }} | <strong>Jenis:</strong> {{ kegiatan[3] }}</p>
+
+{% if absensi %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Status</th>
+                <th>Waktu Absen</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in absensi %}
+            <tr>
+                <td>{{ a[0] }}</td>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Belum ada data absensi untuk kegiatan ini.</p>
+{% endif %}
+
+<div class="actions">
+    <a href="{{ url_for('kegiatan') }}" class="btn btn-danger">Kembali</a>
+    <a href="{{ url_for('absensi', kegiatan_id=kegiatan[0]) }}" class="btn btn-primary">Edit Absensi</a>
+</div>
+{% endblock %}

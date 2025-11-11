@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1>Daftar Anggota Pramuka</h1>
+            <a href="{{ url_for('tambah_anggota') }}" class="btn btn-primary">Tambah Anggota</a>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                {% if anggota %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Kelas</th>
+                                    <th>Pangkalan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in anggota %}
+                                <tr>
+                                    <td>{{ a[1] }}</td>
+                                    <td>{{ a[2] }}</td>
+                                    <td>{{ a[3] }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p>Belum ada anggota yang terdaftar.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

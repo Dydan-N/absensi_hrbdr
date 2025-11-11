@@ -1,0 +1,32 @@
+{% extends "simple_base.html" %}
+
+{% block content %}
+<h1>Daftar Anggota Pramuka</h1>
+
+<div class="actions">
+    <a href="{{ url_for('tambah_anggota') }}" class="btn btn-success">Tambah Anggota</a>
+</div>
+
+{% if anggota %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Pangkalan</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in anggota %}
+            <tr>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Belum ada anggota yang terdaftar.</p>
+{% endif %}
+{% endblock %}
